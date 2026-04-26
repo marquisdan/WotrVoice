@@ -119,12 +119,17 @@ class MainWindow(QMainWindow):
 
         # ── Row 4: project save/load ─────────────────────────────────
         row4 = QHBoxLayout()
-        save_btn = QPushButton("Save Progress…")
-        save_btn.clicked.connect(self._on_save_project)
-        row4.addWidget(save_btn)
-        load_btn = QPushButton("Load Progress…")
-        load_btn.clicked.connect(self._on_load_project)
-        row4.addWidget(load_btn)
+        self._save_btn = QPushButton("Save Progress…")
+        self._save_btn.setEnabled(False)
+        self._save_btn.clicked.connect(self._on_save_project)
+        row4.addWidget(self._save_btn)
+        self._load_btn = QPushButton("Load Progress…")
+        self._load_btn.setEnabled(False)
+        self._load_btn.clicked.connect(self._on_load_project)
+        row4.addWidget(self._load_btn)
+        self._save_load_hint = QLabel("Extract a soundbank first to enable save / load.")
+        self._save_load_hint.setStyleSheet("color: #888; font-style: italic;")
+        row4.addWidget(self._save_load_hint)
         row4.addStretch()
         root_layout.addLayout(row4)
 
@@ -256,6 +261,11 @@ class MainWindow(QMainWindow):
 
             self._table.populate(wem_files, self._mapping, ogg_previews)
             self._build_panel.set_wem_dir(self._wem_dir)
+
+            self._save_btn.setEnabled(True)
+            self._load_btn.setEnabled(True)
+            self._save_load_hint.setVisible(False)
+
 
             if preview_error:
                 QMessageBox.warning(

@@ -127,7 +127,7 @@ class MappingTable(QTableWidget):
     def dragEnterEvent(self, event) -> None:
         if event.mimeData().hasUrls():
             urls = event.mimeData().urls()
-            if any(u.toLocalFile().lower().endswith((".mp3", ".wem")) for u in urls):
+            if any(u.toLocalFile().lower().endswith((".mp3", ".wav", ".ogg", ".flac", ".m4a", ".aac", ".wem")) for u in urls):
                 event.acceptProposedAction()
                 return
         event.ignore()
@@ -140,7 +140,7 @@ class MappingTable(QTableWidget):
 
     def dropEvent(self, event) -> None:
         urls = [u for u in event.mimeData().urls()
-                if u.toLocalFile().lower().endswith((".mp3", ".wem"))]
+                if u.toLocalFile().lower().endswith((".mp3", ".wav", ".ogg", ".flac", ".m4a", ".aac", ".wem"))]
         if not urls:
             event.ignore()
             return
@@ -191,7 +191,8 @@ class MappingTable(QTableWidget):
     def _on_assign_all_unassigned(self) -> None:
         from PyQt6.QtWidgets import QFileDialog
         paths, _ = QFileDialog.getOpenFileNames(
-            self, "Select MP3 files to auto-fill", "", "MP3 Files (*.mp3)"
+            self, "Select audio files to auto-fill", "",
+            "Audio Files (*.mp3 *.wav *.ogg *.flac *.m4a *.aac *.wem);;All Files (*)"
         )
         if paths:
             self.auto_fill_unassigned([Path(p) for p in paths])

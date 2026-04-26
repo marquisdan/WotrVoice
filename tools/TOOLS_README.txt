@@ -15,7 +15,8 @@
 #
 #   ffmpeg.exe
 #     Source: https://ffmpeg.org/download.html  (Windows build)
-#     Used for MP3 -> WAV conversion (with loudness normalisation).
+#     Decodes source audio (MP3, WAV, OGG, FLAC, M4A, AAC) to WAV with
+#     loudness normalisation before Wwise encoding.
 #
 #   soundbank.py
 #     Source: https://github.com/t1f7/soundbank-editor  (soundbank.py file)

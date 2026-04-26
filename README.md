@@ -1,16 +1,17 @@
 # WotR Voice Mod Builder
 
 A desktop GUI tool for creating custom voice mods for **Pathfinder: Wrath of the Righteous**.  
-Assign MP3 files (or pre-encoded WEM files) to in-game voice actions, encode them with proper Wwise Vorbis encoding, repack the soundbank, and install directly to the game — all without touching the command line.
+Assign your own audio files to in-game voice actions, encode them with proper Wwise Vorbis encoding, repack the soundbank, and install directly to the game — all without touching the command line.
 
 ---
 
 ## Features
 
 - Loads all 18 bundled voice profile mappings (male & female, all personality types)
-- Drag-and-drop MP3 or WEM assignment onto voice action slots
-- Preview original game audio and your assigned MP3s before building
-- Auto-fill unassigned slots from a folder of MP3s
+- Drag-and-drop audio file assignment onto voice action slots
+- Supports **MP3, WAV, OGG, FLAC, M4A, AAC** as source audio, plus pre-encoded **WEM**
+- Preview original game audio and your assigned files before building
+- Auto-fill unassigned slots from a folder of audio files
 - Adjustable loudness normalisation (LUFS target)
 - Save/load work-in-progress sessions as `.json` project files
 - One-click build and install; automatically backs up the original `.bnk`
@@ -39,7 +40,7 @@ These binaries are **not** included in the repository and must be downloaded sep
 | `bnkextr.exe` | [github.com/eXpl0it3r/bnkextr](https://github.com/eXpl0it3r/bnkextr/releases) | Extracts `.wem` files from a `.bnk` soundbank |
 | `ww2ogg.exe` + `packed_codebooks_aoTuV_603.bin` | [github.com/hcs64/ww2ogg](https://github.com/hcs64/ww2ogg/releases/tag/0.24) | Converts extracted WEM → OGG for in-app preview |
 | `revorb.exe` | [yirkha.fud.cz/progs/foobar2000/revorb.exe](http://yirkha.fud.cz/progs/foobar2000/revorb.exe) | Post-processes ww2ogg output for proper seeking |
-| `ffmpeg.exe` | [ffmpeg.org/download.html](https://ffmpeg.org/download.html) (Windows build) | Converts MP3 → WAV with loudness normalisation |
+| `ffmpeg.exe` | [ffmpeg.org/download.html](https://ffmpeg.org/download.html) (Windows build) | Decodes source audio (MP3, WAV, OGG, FLAC, M4A, AAC) to WAV with loudness normalisation |
 | `soundbank.py` | [github.com/t1f7/soundbank-editor](https://github.com/t1f7/soundbank-editor) (`soundbank.py` file only) | Repacks WEM files back into a `.bnk` soundbank |
 
 ### Wwise — required for WEM encoding
@@ -81,13 +82,14 @@ The `tools\` and `mappings\` folders are bundled automatically.
 2. **Select Voice Profile** — choose the personality that matches your character
 3. **Load Mapping CSV** — pick the matching CSV from the dropdown or browse for a custom one
 4. **Extract** — extracts all WEM files from the game's soundbank and generates OGG previews
-5. **Assign MP3s** — drag MP3 (or WEM) files onto rows, or use *Auto-fill Unassigned* for bulk assignment
+5. **Assign audio files** — drag files onto rows, or use *Auto-fill Unassigned* for bulk assignment
+   - Accepted formats: **MP3, WAV, OGG, FLAC, M4A, AAC, WEM**
    - Click **Original ▶** to hear the original game line
    - Click **MP3 ▶** to preview your assigned file
    - Click a **Duplicate** cell to copy the assignment from the row above
 6. *(Optional)* **Save Progress** — saves your assignments to a `.json` file to resume later
 7. **Set Volume (LUFS)** — adjust loudness normalisation target (default -7; more negative = quieter)
-8. **Build Mod** — encodes all assigned MP3s to Wwise Vorbis WEM and repacks the soundbank
+8. **Build Mod** — encodes all assigned audio files to Wwise Vorbis WEM and repacks the soundbank
 9. **Install to Game** — copies the built `.bnk` to the game directory (original is backed up as `.bnk.bak`)
 
 ---

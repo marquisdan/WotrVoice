@@ -68,7 +68,7 @@ class _BuildWorker(QRunnable):
             produced_wems: list[Path] = []
             for i, (file_id, src_path) in enumerate(assigned.items()):
                 wem_dest = wem_out / f"{file_id}.wem"
-                if src_path.suffix.lower() == ".wem":
+                if src_path.suffix.lower() == ".wem":  # pre-encoded, copy directly
                     # Pre-encoded WEM — copy directly, no conversion needed
                     self.signals.log.emit(f"Using {src_path.name} → {file_id}.wem …")
                     import shutil
@@ -144,7 +144,8 @@ class BuildPanel(QWidget):
 
     def _on_auto_fill(self) -> None:
         paths, _ = QFileDialog.getOpenFileNames(
-            self, "Select MP3 files for auto-fill", "", "MP3 Files (*.mp3)"
+            self, "Select audio files for auto-fill", "",
+            "Audio Files (*.mp3 *.wav *.ogg *.flac *.m4a *.aac *.wem);;All Files (*)"
         )
         if paths:
             self.auto_fill_requested.emit([Path(p) for p in paths])

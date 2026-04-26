@@ -335,31 +335,38 @@ def ogg_to_wem(ogg_path: str | Path, output_path: str | Path) -> Path:
     return output_path
 
 
-def mp3_to_wem(mp3_path: str | Path, output_path: str | Path, temp_dir: str | Path, lufs: float = -14.0) -> Path:
+def audio_to_wem(src_path: str | Path, output_path: str | Path, temp_dir: str | Path, lufs: float = -7.0) -> Path:
     """
-    Full pipeline: MP3 → WAV → WEM.
+    Full pipeline: audio file → WAV → WEM.
 
+    Accepts any format supported by ffmpeg (MP3, WAV, OGG, FLAC, M4A, AAC, etc.).
+    WAV inputs skip the ffmpeg decode step and go straight to WEM encoding.
     Uses WwiseConsole for WEM encoding when Wwise is installed (produces
     correct in-game audio). Falls back to libvorbis wrapping if Wwise is
     not available (audio may not play in-game).
 
     Args:
-        mp3_path:    Source .mp3 file.
+        src_path:    Source audio file.
         output_path: Destination .wem file path (must have the correct numeric
                      filename, e.g. "123456789.wem").
         temp_dir:    Scratch directory for intermediate files and Wwise project.
+        lufs:        Loudness normalisation target (ignored for WAV inputs).
 
     Returns:
         Path to the produced .wem file (same as output_path).
 
     Raises:
-        FileNotFoundError: If mp3_path or any required tool is missing.
+        FileNotFoundError: If src_path or any required tool is missing.
         ConversionError:   If any pipeline stage fails.
     """
+    src_path = Path(src_path)
     temp_dir = Path(temp_dir)
     temp_dir.mkdir(parents=True, exist_ok=True)
 
-    wav_path = mp3_to_wav(mp3_path, temp_dir, lufs=lufs)
+    if src_path.suffix.lower() == ".wav":
+        wav_path = src_path  # already PCM, skip ffmpeg decode
+    else:
+        wav_path = mp3_to_wav(src_path, temp_dir, lufs=lufs)
 
     if find_wwise_console() is not None:
         return wav_to_wem_wwise(wav_path, output_path, temp_dir)
@@ -367,6 +374,11 @@ def mp3_to_wem(mp3_path: str | Path, output_path: str | Path, temp_dir: str | Pa
         # Fallback — produces WEM that may not decode correctly in-game
         ogg_path = wav_to_ogg(wav_path, temp_dir)
         return ogg_to_wem(ogg_path, output_path)
+
+
+def mp3_to_wem(src_path: str | Path, output_path: str | Path, temp_dir: str | Path, lufs: float = -7.0) -> Path:
+    """Alias for audio_to_wem — retained for backwards compatibility."""
+    return audio_to_wem(src_path, output_path, temp_dir, lufs=lufs)
 
 
 # ---------------------------------------------------------------------------
