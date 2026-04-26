@@ -1,0 +1,21 @@
+# PyInstaller build outputs
+dist/
+build/
+*.spec.bak
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Wwise auto-generated project (recreated on first build)
+tools/wwise_project/
+
+# Tools binaries (not redistributed via repo)
+tools/*.exe
+tools/*.bin
+tools/soundbank.py
+tools/ffmpeg*/
+
+# Temp files
+*.tmp
+*.log
